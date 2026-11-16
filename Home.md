@@ -1,23 +1,23 @@
 # Home
 
-Welcome. This wiki holds the docs for this project, one page per topic. The project has two parts: the backlog planner in `planner/` and the toolkit in `toolkit/`.
+Welcome. This wiki holds the docs for this project, one page per topic. The project has two parts: the backlog viewer in `viewer/` and the toolkit in `toolkit/`.
 
 ## From story to code
 
 - [Story to Code](Story-To-Code)
 
-## Planner
+## Viewer
 
-- [Planner Guide](planner-Planner-Guide)
-- [User Flows](planner-User-Flows)
-- [Story Skills](planner-Story-Skills)
+- [Viewer Guide](viewer-Viewer-Guide)
+- [User Flows](viewer-User-Flows)
+- [Story Skills](viewer-Story-Skills)
 
-## Planner architecture
+## Viewer architecture
 
-- [Logic Layer](planner-architecture-Logic-Layer)
-- [Portal](planner-architecture-Portal)
-- [Data Folder](planner-architecture-Data-Folder)
-- [Story Skills Internals](planner-architecture-Story-Skills-Internals)
+- [Logic Layer](viewer-architecture-Logic-Layer)
+- [Portal](viewer-architecture-Portal)
+- [Data Folder](viewer-architecture-Data-Folder)
+- [Story Skills Internals](viewer-architecture-Story-Skills-Internals)
 
 ## Toolkit
 
