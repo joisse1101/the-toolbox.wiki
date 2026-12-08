@@ -15,6 +15,7 @@
 - [Docs Setup](toolkit-Docs-Setup)
 - [Install](toolkit-Install)
 - [Rules](toolkit-Rules)
+- [Benchmark](toolkit-Benchmark)
 - [Workflow](Workflow)
 
 <!-- Edited by hand: list pages here in reading order, one link each. Do not link Home.md. -->
