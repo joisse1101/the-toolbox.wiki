@@ -33,5 +33,6 @@ Welcome. This wiki holds the docs for this project, one page per topic. The proj
 ## Workflow
 
 - [Workflow](Workflow)
+- [Writing the docs](Writing-The-Docs)
 
 <!-- Edited by hand: this page belongs to the repo. Link each page you add here, and list it in _Sidebar.md in reading order. -->
