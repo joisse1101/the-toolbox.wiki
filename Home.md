@@ -34,5 +34,8 @@ Welcome. This wiki holds the docs for this project, one page per topic. The proj
 
 - [Workflow](Workflow)
 - [Writing the docs](Writing-The-Docs)
+- [Setup](contributing-setup): install, build and run the viewer, and install the toolkit test requirements
+- [Testing](contributing-testing): the test commands, where the tests live and how they avoid real data
+- [Repository layout](contributing-repository-layout): what the project is and where its files live
 
 <!-- Edited by hand: this page belongs to the repo. Link each page you add here, and list it in _Sidebar.md in reading order. -->
