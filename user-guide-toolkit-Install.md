@@ -65,7 +65,7 @@ Unchecked: these two version numbers come from memory of the Node release notes 
 
 ### Where the story skills find their data
 
-The story skills read a data folder that the viewer also uses. How they find it is on [Story Skills Internals](viewer-architecture-Story-Skills-Internals).
+The story skills read a data folder that the viewer also uses. How they find it is on [Story Skills Internals](contributing-viewer-architecture-Story-Skills-Internals).
 
 ## The sensitive-info guard
 

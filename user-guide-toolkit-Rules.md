@@ -1,6 +1,6 @@
 # Rules
 
-This page says what the toolkit's rules are, when each one loads and why some load in every session. A rule is a short markdown file that Claude Code loads on its own, so nobody has to invoke it. The rules are the files in `toolkit/rules/`, and the catalogue of all seventeen is in the [Toolkit Guide](toolkit-Toolkit-Guide).
+This page says what the toolkit's rules are, when each one loads and why some load in every session. A rule is a short markdown file that Claude Code loads on its own, so nobody has to invoke it. The rules are the files in `toolkit/rules/`, and the catalogue of all seventeen is in the [Toolkit Guide](user-guide-toolkit-Toolkit-Guide).
 
 ## How a rule loads
 
@@ -20,7 +20,7 @@ Eight rules have no `paths:` list. Each one covers work that touches no code fil
 
 The other six are:
 
-- `jois-env-protect-sensitive` keeps sensitive information out of everything git tracks: links to the user's work, real names and emails, machine paths that hold a user name, organization and client names, and credentials. It tells Claude to write only approved placeholders instead: ids and slugs that start with `mock`, the domain `example.com`, a generic path such as `C:\Users\<you>\` and a short list of fake names. It loads in every session because the repo may become public and any file Claude writes can leak, whatever its type. The rule is the guidance. The hook that enforces it is described under [The sensitive-info guard](toolkit-Install#the-sensitive-info-guard) on the Install page.
+- `jois-env-protect-sensitive` keeps sensitive information out of everything git tracks: links to the user's work, real names and emails, machine paths that hold a user name, organization and client names, and credentials. It tells Claude to write only approved placeholders instead: ids and slugs that start with `mock`, the domain `example.com`, a generic path such as `C:\Users\<you>\` and a short list of fake names. It loads in every session because the repo may become public and any file Claude writes can leak, whatever its type. The rule is the guidance. The hook that enforces it is described under [The sensitive-info guard](user-guide-toolkit-Install#the-sensitive-info-guard) on the Install page.
 - `jois-test-mock-data` makes Claude test and verify with mock data and mock systems by default, and never use real systems or data unless the user asks in the current request. Verification such as a push or a deploy touches no code file.
 - `jois-env-local-installs` lets Claude install packages only inside the project, such as through a project `.venv`, and asks the user when no project-local way exists. Installing a package touches no code file.
 - `jois-env-stay-in-repo` keeps every file Claude creates for its own work under `.scratch/` in the project, and keeps every read and write inside the project. Those places apply before any code file is touched, so a scoped rule would load too late.
@@ -44,4 +44,4 @@ The technology rules add mechanics and do not restate the principles.
 
 ## Where a rule can be overridden
 
-A project's own `CLAUDE.md` takes precedence over an installed rule. To keep the rules out of unrelated projects, install with `-Scope project` (see [Install](toolkit-Install)).
+A project's own `CLAUDE.md` takes precedence over an installed rule. To keep the rules out of unrelated projects, install with `-Scope project` (see [Install](user-guide-toolkit-Install)).

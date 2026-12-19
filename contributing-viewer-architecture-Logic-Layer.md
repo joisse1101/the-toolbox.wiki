@@ -1,6 +1,6 @@
 # Logic Layer
 
-The shared code in `viewer/shared/` and the script that copies it into the story skills. For how the files it handles are laid out, see [Data Folder](viewer-architecture-Data-Folder).
+The shared code in `viewer/shared/` and the script that copies it into the story skills. For how the files it handles are laid out, see [Data Folder](contributing-viewer-architecture-Data-Folder).
 
 ## Zones
 
@@ -54,12 +54,12 @@ The review Fields include `Backlog` and `Story`, and the Actions include `move` 
 - A term with children cannot be deleted.
 - A rename rewrites its children's `Part of`.
 
-Only problems a change introduces are refused, so an old problem in a hand-edited file never blocks an unrelated save. `applyTermItems` is the writer's add step, and it refuses a term that exists. The suggestion rules are in `viewer/shared/lexicon/lexicon-suggestions.ts`. `viewer/shared/lexicon/lexicon-merge.ts` holds the one-off merge of per-backlog lexicons from earlier versions: `planMerge` lists the conflicts, warnings and counts with a fingerprint of the sources, and `applyMerge` builds the two shared files only when every conflict has a chosen version (see [Data Folder](viewer-architecture-Data-Folder#the-shared-lexicon)).
+Only problems a change introduces are refused, so an old problem in a hand-edited file never blocks an unrelated save. `applyTermItems` is the writer's add step, and it refuses a term that exists. The suggestion rules are in `viewer/shared/lexicon/lexicon-suggestions.ts`. `viewer/shared/lexicon/lexicon-merge.ts` holds the one-off merge of per-backlog lexicons from earlier versions: `planMerge` lists the conflicts, warnings and counts with a fingerprint of the sources, and `applyMerge` builds the two shared files only when every conflict has a chosen version (see [Data Folder](contributing-viewer-architecture-Data-Folder#the-shared-lexicon)).
 
 ## Storage modules
 
-The storage code is described on [Data Folder](viewer-architecture-Data-Folder): `viewer/shared/storage/file-name.ts`, `viewer/shared/storage/backlog-paths.ts`, `viewer/backend/storage/paths.ts`, `viewer/backend/storage/project-config.ts` and `viewer/backend/storage/project-folders.ts`.
+The storage code is described on [Data Folder](contributing-viewer-architecture-Data-Folder): `viewer/shared/storage/file-name.ts`, `viewer/shared/storage/backlog-paths.ts`, `viewer/backend/storage/paths.ts`, `viewer/backend/storage/project-config.ts` and `viewer/backend/storage/project-folders.ts`.
 
 ## The sync script
 
-`viewer/scripts/sync-skill-logic.ts` writes the shared `viewer/shared/` files and the guidelines into each story skill's `lib/` and `references/`, so an installed skill needs nothing from this repo. `viewer/shared/guidelines/` (`product-backlog.md`, `sprint-points-guideline.md`, `diagram-conventions.md`) is shown in the viewer and copied into the skills. `viewer/shared/guidelines/product-backlog.md` is the single source of backlog standards (epic, feature, story and acceptance-criteria definitions, the 13-point size cap and INVEST), used for both writing and reviewing stories, so the review skill cites it and does not restate it. `viewer/shared/guidelines/sprint-points-guideline.md` covers point sizing benchmarks. `openspec/` stays at the repo root because the OpenSpec CLI looks for it there. The details of the copy are on [Story Skills Internals](viewer-architecture-Story-Skills-Internals).
+`viewer/scripts/sync-skill-logic.ts` writes the shared `viewer/shared/` files and the guidelines into each story skill's `lib/` and `references/`, so an installed skill needs nothing from this repo. `viewer/shared/guidelines/` (`product-backlog.md`, `sprint-points-guideline.md`, `diagram-conventions.md`) is shown in the viewer and copied into the skills. `viewer/shared/guidelines/product-backlog.md` is the single source of backlog standards (epic, feature, story and acceptance-criteria definitions, the 13-point size cap and INVEST), used for both writing and reviewing stories, so the review skill cites it and does not restate it. `viewer/shared/guidelines/sprint-points-guideline.md` covers point sizing benchmarks. `openspec/` stays at the repo root because the OpenSpec CLI looks for it there. The details of the copy are on [Story Skills Internals](contributing-viewer-architecture-Story-Skills-Internals).

@@ -1,6 +1,6 @@
 # User Flows
 
-The routines a team lead follows with the viewer and its story skills, one flow each. Every flow names the portal tab or skill involved and the file it reads or writes. Files are named from the backlog folder, written `<backlog>/`, inside the data folder. The tabs are described on [Viewer Guide](viewer-Viewer-Guide), the skills on [Story Skills](viewer-Story-Skills), and the folder layout on [Data Folder](viewer-architecture-Data-Folder).
+The routines a team lead follows with the viewer and its story skills, one flow each. Every flow names the portal tab or skill involved and the file it reads or writes. Files are named from the backlog folder, written `<backlog>/`, inside the data folder. The tabs are described on [Viewer Guide](user-guide-viewer-Viewer-Guide), the skills on [Story Skills](user-guide-viewer-Story-Skills), and the folder layout on [Data Folder](contributing-viewer-architecture-Data-Folder).
 
 Follow the flows in the order given the first time. The portal and the skills share nothing but these files, so each flow ends with a file on disk that the next one reads. When you change a file in the portal while a skill session is open, tell the session with `/jois-story:re-read`, which re-reads the backlog, proposals and lexicon and says what changed.
 

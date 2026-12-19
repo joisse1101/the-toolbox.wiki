@@ -1,12 +1,12 @@
 # Task Recipes
 
-This page gives the items to run, in order, for seven jobs: starting a repo, doing an OpenSpec change, building a feature from user stories, committing and opening a pull request, writing an issue, taking minutes and setting up the docs. Each recipe names the commands exactly as you type them. What each item does is in the [Toolkit Guide](toolkit-Toolkit-Guide), and how to install them is in [Install](toolkit-Install).
+This page gives the items to run, in order, for seven jobs: starting a repo, doing an OpenSpec change, building a feature from user stories, committing and opening a pull request, writing an issue, taking minutes and setting up the docs. Each recipe names the commands exactly as you type them. What each item does is in the [Toolkit Guide](user-guide-toolkit-Toolkit-Guide), and how to install them is in [Install](user-guide-toolkit-Install).
 
 An OpenSpec change is a folder `openspec/changes/<name>/` that holds a proposal, specs, a design and a `tasks.md` task list. It is how this repo plans work before it writes code.
 
 ## Start a repo
 
-Run these once in a new repo, in this order. Install the toolkit first, so the commands and the rules exist (see [Install](toolkit-Install)).
+Run these once in a new repo, in this order. Install the toolkit first, so the commands and the rules exist (see [Install](user-guide-toolkit-Install)).
 
 1. `/jois-init:opsx` sets OpenSpec up. It runs `openspec init` when `openspec/` is missing and adds the commit guidance to `openspec/config.yaml`. It stops if the `openspec` command-line tool is missing, because it never installs it.
 2. `/jois-init:docs` sets the docs process up. Run it second, because it can add the OpenSpec planning rules and the archive check to `openspec/config.yaml` only when that file exists.
@@ -23,7 +23,7 @@ The change moves through four steps, and the commit rule applies at the end of e
 3. `/opsx:archive` archives the change after review. It follows the commit rule, so it stages by explicit path and waits for the confirmation word. The one exception is an archive that `/jois-code:run change <name>` started, which commits without the word (see the next recipe).
 4. `/jois-git:write-pr` opens the pull request (see the next recipe).
 
-When the change shapes user stories rather than code, the story skills have their own order, described in [Story Skills](viewer-Story-Skills).
+When the change shapes user stories rather than code, the story skills have their own order, described in [Story Skills](user-guide-viewer-Story-Skills).
 
 ### Check a change before you archive it
 
@@ -49,7 +49,7 @@ When it stops, fix what it names and run the same command again. It reads the ch
 
 ## Build a feature from user stories
 
-Plan the stories into a slice with the story skills first. Then build, test and document the slice with these commands, in this order. The whole flow, from an idea to the PR, with what each stage writes and how to find the next command after a break, is on [Story to Code](Story-To-Code).
+Plan the stories into a slice with the story skills first. Then build, test and document the slice with these commands, in this order. The whole flow, from an idea to the PR, with what each stage writes and how to find the next command after a break, is on [Story to Code](user-guide-Story-To-Code).
 
 1. `/jois-code:apply slice <backlog>/<slice>` (or `<backlog>/<slice>`, a slice name, a backlog name or nothing, which makes it ask which slice) builds the slice. It checks that the slice is current and stops if it is stale. It then works one `##` group of `tasks.md` at a time and commits each finished group by itself on a branch other than `main` or `master`. On `main` or `master`, or when something is doubtful, it commits nothing, says which condition failed and stops. It ticks the slice's `tasks.md` in place, never stages the slice folder and never suggests `/opsx:archive`. Redraw a stale slice with `jois-story-plan` and run the command again.
 2. `/jois-code:validate slice <backlog>/<slice>` tests each acceptance criterion against the running code and writes `validation.md` into the slice folder.
@@ -83,7 +83,7 @@ A design on a claude.ai design canvas cannot be linked from an issue, because th
 3. Drag the zip into the issue after it is created. The canvas is then free to change, because the issue carries its own copy of the design.
 4. In a new session, download the zip from the issue and unzip it into the `.scratch/` folder its design block names, by hand or by asking Claude.
 5. Build the change from those files, following them over the issue text where they differ.
-6. Run the `ui-reviewer` agent on the files before you call the change done, and delete the folder after the merge. This is the one step that needs the agent installed (`-Agent ui-reviewer.md`, see [Install](toolkit-Install)). Without it, compare the running page with the boards by hand.
+6. Run the `ui-reviewer` agent on the files before you call the change done, and delete the folder after the merge. This is the one step that needs the agent installed (`-Agent ui-reviewer.md`, see [Install](user-guide-toolkit-Install)). Without it, compare the running page with the boards by hand.
 
 ## Take minutes
 
@@ -99,4 +99,4 @@ It asks for every gap, shows the full minutes and saves a file only after you co
 4. Do the one-time wiki setup that `/jois-init:docs` states after it adds the publish workflow, the publish script or the hook. On GitHub: enable the wiki, create one first page in the web interface and set the Actions permission to read and write. On GitLab: turn the wiki on, put a token with wiki permissions in `WIKI_PUSH_TOKEN` (or keep a saved git login), run `/jois-init:docs` once in each clone to install the hook, and publish by hand after a merge with `python scripts/publish_wiki.py`.
 5. `python scripts/check_docs.py` runs the checker. It fails on a broken link, a page not linked from `Home.md` or the sidebar, a second sidebar link to `Home.md`, a topic folder with no routing row in the root `CLAUDE.md`, or a path in inline code that does not exist.
 
-The first real publish is unchecked on both hosts until someone runs it. The details are on [Docs Setup](toolkit-Docs-Setup).
+The first real publish is unchecked on both hosts until someone runs it. The details are on [Docs Setup](contributing-toolkit-Docs-Setup).
